@@ -166,6 +166,10 @@ input[type=text]{cursor:text}}
 .nm-actions button{border-radius:99px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid var(--line);background:var(--panel);color:#fff}
 .nm-actions .saveBtn{background:linear-gradient(135deg,var(--red),#c81e33);border-color:transparent}
 @media(max-width:640px){.filters{border-radius:20px}}
+
+/* ---- auto-complete toggle (read-only indicator) ---- */
+input[type=checkbox]:disabled{opacity:1;pointer-events:none}
+.auto-note{font-size:12px;color:#ff8b96;margin:-4px 0 12px;font-weight:650}
 </style>
 </head>
 <body>
@@ -191,6 +195,7 @@ input[type=text]{cursor:text}}
 
   <div id="advStats" class="stats"></div>
   <div id="barWrap"><div id="bar"></div></div>
+  <div class="auto-note">▶ Toggle auto ON hoga jab video poori dekhoge ✓ (khud click nahi hota)</div>
   <div id="progTxt">0/16 done</div>
 
   <div class="filters">
@@ -287,7 +292,7 @@ function render(){
         '</div>' +
         '<a class="play" target="_blank" rel="noopener">▶ YouTube</a>' +
         '<button class="fav-btn' + (adv.favs.has(v.id) ? ' fav-on' : '') + '" type="button" title="Favorite">⭐</button>' +
-        '<input type="checkbox" title="Done"' + (done ? " checked" : "") + '>';
+        '<input type="checkbox" title="Turns ON automatically when you finish the video ✓" disabled' + (done ? " checked" : "") + '>';
       div.querySelector(".num").textContent = v.pos;
       const titleEl = div.querySelector(".t");
       titleEl.textContent = v.title;
@@ -312,12 +317,7 @@ function render(){
       div.querySelector(".note-btn").addEventListener("click", ()=>openNote(v));
       const mb = div.querySelector(".more-btn");
       if (mb) mb.addEventListener("click", () => { div.classList.toggle("expanded"); mb.textContent = div.classList.contains("expanded") ? "Details −" : "Details +"; });
-      div.querySelector("input").addEventListener("change", e => {
-        if (e.target.checked) checked.add(v.id); else checked.delete(v.id);
-        localStorage.setItem(KEY, JSON.stringify([...checked]));
-        if (e.target.checked) { const svAll = DATA.videos.filter(x=>x.stage===v.stage); if (svAll.every(x=>checked.has(x.id))) { burstConfetti(); showToast('🎉 Stage complete: ' + st.title); } }
-        render();
-      });
+      div.querySelector("input").addEventListener("change", e => { e.target.checked = checked.has(v.id); });
       listEl.appendChild(div);
     }
   }
@@ -387,21 +387,122 @@ function initReveal(){
   document.querySelectorAll('.card,.stage').forEach(el=>_revealObs.observe(el));
 }
 
+let ytPlayer = null, ytApiReady = false, ytPending = null, trackTimer = null, lastPos = null, playStartWall = 0, currentVideo = null;
+function loadYTApi(){
+  if (window.YT && window.YT.Player) { ytApiReady = true; return; }
+  if (document.querySelector('script[src*="youtube.com/iframe_api"]')) return;
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+}
+window.onYouTubeIframeAPIReady = function(){
+  ytApiReady = true;
+  clearTimeout(window._ytFallbackT);
+  if (ytPending) { const v = ytPending; ytPending = null; startPlayerById(v); }
+};
+function startPlayerById(v){
+  let frame = document.getElementById('pmFrame');
+  if (!frame) return;
+  if (frame.tagName === 'IFRAME' && frame.getAttribute('src')) {
+    const div = document.createElement('div');
+    div.id = 'pmFrame';
+    frame.replaceWith(div);
+    frame = div;
+  }
+  if (!ytPlayer) {
+    const vars = { autoplay: 1, rel: 0, modestbranding: 1 };
+    if (location.origin && location.origin.startsWith('http')) vars.origin = location.origin;
+    ytPlayer = new YT.Player(frame, { videoId: v.id, playerVars: vars, events: { onStateChange: onPlayerState } });
+  } else {
+    try { ytPlayer.loadVideoById(v.id); } catch(e){ frame.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1'; }
+  }
+}
+function onPlayerState(e){
+  if (!currentVideo) return;
+  if (e.data === YT.PlayerState.PLAYING) {
+    lastPos = null;
+    clearInterval(trackTimer);
+    trackTimer = setInterval(trackTick, 2000);
+  } else {
+    clearInterval(trackTimer); trackTimer = null;
+    if (e.data === YT.PlayerState.ENDED) completeVideo(currentVideo, 'ended');
+  }
+}
+function trackTick(){
+  if (!ytPlayer || !ytPlayer.getCurrentTime || !currentVideo) return;
+  let t = 0;
+  try { t = ytPlayer.getCurrentTime() || 0; } catch(err){ return; }
+  if (lastPos !== null) {
+    const delta = t - lastPos;
+    if (delta > 0 && delta <= 5) addWatchSecs(currentVideo.id, delta);
+  }
+  lastPos = t;
+  const secs = (adv.watchSecs && adv.watchSecs[currentVideo.id]) || 0;
+  if (secs >= 0.9 * currentVideo.sec) completeVideo(currentVideo, 'progress');
+}
+function addWatchSecs(id, delta){
+  adv.watchSecs = adv.watchSecs || {};
+  adv.watchSecs[id] = (adv.watchSecs[id] || 0) + delta;
+  saveAdv();
+}
+function completeVideo(v, how){
+  if (!v || checked.has(v.id)) return;
+  clearInterval(trackTimer); trackTimer = null;
+  checked.add(v.id);
+  try { localStorage.setItem(KEY, JSON.stringify([...checked])); } catch(e){}
+  markWatch(v.id);
+  const svAll = DATA.videos.filter(x=>x.stage===v.stage);
+  const stageDone = svAll.every(x=>checked.has(x.id));
+  showToast('✓ Video complete — auto ticked');
+  render();
+  if (stageDone) { burstConfetti(); showToast('🎉 Stage complete: ' + ((DATA.stages.find(s=>s.id===v.stage) || {}).title || '')); }
+}
 function openPlayer(v){
   markWatch(v.id);
+  currentVideo = v;
+  playStartWall = Date.now();
+  lastPos = null;
   const modal = document.getElementById('playerModal');
-  const frame = document.getElementById('pmFrame');
   document.getElementById('pmTitle').textContent = v.title;
   document.getElementById('pmYt').href = 'https://www.youtube.com/watch?v=' + v.id;
-  frame.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1';
   modal.classList.add('open');
   modal.setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden';
+  loadYTApi();
+  if (ytApiReady && window.YT && YT.Player) {
+    startPlayerById(v);
+  } else {
+    ytPending = v;
+    clearTimeout(window._ytFallbackT);
+    window._ytFallbackT = setTimeout(()=>{
+      if (!ytPlayer && currentVideo) {
+        const fr = document.getElementById('pmFrame');
+        if (fr && fr.tagName === 'DIV') {
+          const ifr = document.createElement('iframe');
+          ifr.id = 'pmFrame';
+          ifr.title = 'Video player';
+          ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          ifr.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+          ifr.allowFullscreen = true;
+          ifr.src = 'https://www.youtube.com/embed/' + currentVideo.id + '?autoplay=1&rel=0&modestbranding=1';
+          fr.replaceWith(ifr);
+        }
+      }
+    }, 8000);
+  }
 }
 function closePlayer(){
+  clearInterval(trackTimer); trackTimer = null;
   const modal = document.getElementById('playerModal');
-  const frame = document.getElementById('pmFrame');
-  frame.removeAttribute('src');
+  try { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
+  if (!ytPlayer && currentVideo) {
+    const elapsed = (Date.now() - playStartWall) / 1000;
+    if (elapsed >= 0.9 * currentVideo.sec) completeVideo(currentVideo, 'progress');
+  }
+  if (!ytPlayer) {
+    const frame = document.getElementById('pmFrame');
+    if (frame) frame.removeAttribute('src');
+  }
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden','true');
   document.body.style.overflow = '';
@@ -484,12 +585,12 @@ const AKEY = 'aiMlAdvanceV1';
 function loadAdv(){
   try {
     const a = JSON.parse(localStorage.getItem(AKEY) || '{}');
-    return { favs: new Set(a.favs || []), notes: a.notes || {}, watch: a.watch || {} };
+    return { favs: new Set(a.favs || []), notes: a.notes || {}, watch: a.watch || {}, watchSecs: a.watchSecs || {} };
   } catch(e){ return { favs: new Set(), notes: {}, watch: {} }; }
 }
 let adv = loadAdv();
 let sortMode = 'order';
-function saveAdv(){ try { localStorage.setItem(AKEY, JSON.stringify({ favs: [...adv.favs], notes: adv.notes, watch: adv.watch })); } catch(e){} }
+function saveAdv(){ try { localStorage.setItem(AKEY, JSON.stringify({ favs: [...adv.favs], notes: adv.notes, watch: adv.watch, watchSecs: adv.watchSecs || {} })); } catch(e){} }
 let _toastT = null;
 function showToast(msg){
   let t = document.querySelector('.toast');
@@ -608,7 +709,7 @@ initAdvance();
 render();
 </script>
 
-<div id="playerModal" aria-hidden="true"><div class="pm-backdrop"></div><div class="pm-box"><div class="pm-head"><div id="pmTitle"></div><div class="pm-actions"><a id="pmYt" target="_blank" rel="noopener">YouTube ↗</a><button id="pmClose" aria-label="Close player">✕</button></div></div><div class="pm-frame-wrap"><iframe id="pmFrame" title="Video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div></div>
+<div id="playerModal" aria-hidden="true"><div class="pm-backdrop"></div><div class="pm-box"><div class="pm-head"><div id="pmTitle"></div><div class="pm-actions"><a id="pmYt" target="_blank" rel="noopener">YouTube ↗</a><button id="pmClose" aria-label="Close player">✕</button></div></div><div class="pm-frame-wrap"><div id="pmFrame"></div></div></div></div>
 
 <div id="noteModal" aria-hidden="true"><div class="nm-backdrop"></div><div class="nm-box"><div id="noteTitle"></div><textarea id="noteText" placeholder="Yahan apna note likho… (kya seekha, kahan atak gaye, important points)"></textarea><div class="nm-actions"><button id="noteCancel" type="button">Cancel</button><button id="noteSave" class="saveBtn" type="button">Save note ✓</button></div></div></div>
 </body>
