@@ -141,6 +141,31 @@ input[type=text]{cursor:text}}
 .pm-frame-wrap iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:720px){.card{flex-wrap:wrap}.thumb{flex:1 1 100%}.play{margin-left:53px}}
 @media(prefers-reduced-motion:reduce){.thumb-play{animation:none}}
+
+/* ---- advance features: favs, notes, sort, stats, confetti, sticky toolbar ---- */
+.filters{position:sticky;top:10px;z-index:60;background:rgba(10,10,13,.78);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:99px;padding:9px 11px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.stage{scroll-margin-top:96px}
+#sortSel{background:var(--panel);border:1px solid var(--line);color:var(--muted2);border-radius:99px;padding:9px 13px;font-size:12.5px;outline:none;cursor:pointer;font-family:inherit}
+#sortSel:focus{border-color:var(--red)}
+.fav-btn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:17px;cursor:pointer;transition:all .25s;margin-top:2px}
+.fav-btn:hover{border-color:var(--red);transform:scale(1.1)}
+.fav-btn.fav-on{background:linear-gradient(135deg,var(--red),#c81e33);border-color:transparent;box-shadow:0 6px 18px rgba(255,46,67,.45)}
+.note-btn{margin-top:9px;margin-left:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted2);border-radius:99px;padding:5px 13px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .25s;font-family:inherit}
+.note-btn:hover{border-color:var(--red);color:#fff}
+.note-btn.has-note{border-color:rgba(255,46,67,.6);color:#ffb0b8}
+.confetti-piece{position:fixed;top:45%;left:50%;width:8px;height:14px;border-radius:2px;z-index:10003;pointer-events:none;opacity:1;animation:confettiFall 1.6s cubic-bezier(.17,.84,.44,1) forwards}
+@keyframes confettiFall{0%{opacity:1;transform:translate(0,0) rotate(0deg)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+#noteModal{position:fixed;inset:0;z-index:10003;display:none;align-items:center;justify-content:center;padding:16px}
+#noteModal.open{display:flex}
+.nm-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.84);backdrop-filter:blur(10px)}
+.nm-box{position:relative;width:min(640px,100%);background:#0c0c10;border:1px solid rgba(255,46,67,.5);border-radius:20px;padding:20px;box-shadow:0 30px 90px rgba(0,0,0,.7);animation:pmIn .35s cubic-bezier(.22,1,.36,1)}
+#noteTitle{font-family:Georgia,serif;font-size:16px;font-weight:800;color:#fff;margin-bottom:12px;line-height:1.4}
+#noteText{width:100%;min-height:130px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;color:#fff;padding:13px 15px;font-size:14px;line-height:1.6;font-family:inherit;outline:none;resize:vertical}
+#noteText:focus{border-color:var(--red)}
+.nm-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:13px}
+.nm-actions button{border-radius:99px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid var(--line);background:var(--panel);color:#fff}
+.nm-actions .saveBtn{background:linear-gradient(135deg,var(--red),#c81e33);border-color:transparent}
+@media(max-width:640px){.filters{border-radius:20px}}
 </style>
 </head>
 <body>
@@ -164,6 +189,7 @@ input[type=text]{cursor:text}}
     <div class="stat"><b>0</b>videos skipped</div>
   </div>
 
+  <div id="advStats" class="stats"></div>
   <div id="barWrap"><div id="bar"></div></div>
   <div id="progTxt">0/16 done</div>
 
@@ -171,6 +197,7 @@ input[type=text]{cursor:text}}
     <button data-f="all" class="on">All 16</button>
     <button data-f="core">Core only (6)</button>
     <button data-f="nocert">No exam courses (16)</button>
+    <button data-f="fav">⭐ Favorites</button><button data-f="left">⏳ Remaining</button><select id="sortSel" title="Sort videos"><option value="order">Sort: Order</option><option value="short">Short first</option><option value="title">A–Z</option><option value="unwatched">Unwatched first</option></select>
     <input id="search" type="text" placeholder="Search videos…  ( press / )" autocomplete="off">
   </div>
 
@@ -195,6 +222,7 @@ input[type=text]{cursor:text}}
     <button id="export">⬇ Export my progress</button>
     <label for="import">⬆ Import progress</label>
     <input id="import" type="file" accept=".json,application/json" hidden>
+    <button id="reportBtn">⬇ Study report</button>
     <button id="reset">Reset progress</button>
   </div>
   <div id="note">Progress is saved in <b>this browser only</b> — each person keeps their own ticks. Export to back it up or move it to another device.</div>
@@ -211,6 +239,8 @@ function visible(v){
     const hay = (v.title + " " + v.covers + " " + v.stage + " " + v.tag).toLowerCase();
     if (!hay.includes(searchQuery)) return false;
   }
+  if (filter === "fav") return adv.favs.has(v.id);
+  if (filter === "left") return !checked.has(v.id);
   if (filter === "all") return true;
   if (filter === "core") return v.tag === "CORE" || v.tag === "SPLIT";
   if (filter === "nocert") return v.tag !== "EXAM";
@@ -221,7 +251,10 @@ function render(){
   listEl.innerHTML = "";
   let shown = 0;
   for (const st of DATA.stages){
-    const vids = DATA.videos.filter(v => v.stage === st.id && visible(v));
+    let vids = DATA.videos.filter(v => v.stage === st.id && visible(v));
+    if (sortMode === 'short') vids = [...vids].sort((a,b)=>a.sec-b.sec);
+    else if (sortMode === 'title') vids = [...vids].sort((a,b)=>a.title.localeCompare(b.title));
+    else if (sortMode === 'unwatched') vids = [...vids].sort((a,b)=>(checked.has(a.id)?1:0)-(checked.has(b.id)?1:0));
     if (!vids.length) continue;
     const head = document.createElement("div");
     head.className = "stage";
@@ -250,8 +283,10 @@ function render(){
           (v.split ? '<div class="split"></div>' : '') +
           (v.task ? '<div class="task"></div>' : '') +
           '<button class="more-btn" type="button">Details +</button>' +
+          '<button class="note-btn' + (adv.notes[v.id] ? ' has-note' : '') + '" type="button">📝 ' + (adv.notes[v.id] ? 'Note ✓' : 'Note') + '</button>' +
         '</div>' +
         '<a class="play" target="_blank" rel="noopener">▶ YouTube</a>' +
+        '<button class="fav-btn' + (adv.favs.has(v.id) ? ' fav-on' : '') + '" type="button" title="Favorite">⭐</button>' +
         '<input type="checkbox" title="Done"' + (done ? " checked" : "") + '>';
       div.querySelector(".num").textContent = v.pos;
       const titleEl = div.querySelector(".t");
@@ -273,11 +308,14 @@ function render(){
       a.href = "https://www.youtube.com/watch?v=" + v.id;
       div.dataset.vid = v.id;
       div.querySelector(".thumb-play").addEventListener("click", () => openPlayer(v));
+      div.querySelector(".fav-btn").addEventListener("click", ()=>{ if (adv.favs.has(v.id)) adv.favs.delete(v.id); else adv.favs.add(v.id); saveAdv(); render(); });
+      div.querySelector(".note-btn").addEventListener("click", ()=>openNote(v));
       const mb = div.querySelector(".more-btn");
       if (mb) mb.addEventListener("click", () => { div.classList.toggle("expanded"); mb.textContent = div.classList.contains("expanded") ? "Details −" : "Details +"; });
       div.querySelector("input").addEventListener("change", e => {
         if (e.target.checked) checked.add(v.id); else checked.delete(v.id);
         localStorage.setItem(KEY, JSON.stringify([...checked]));
+        if (e.target.checked) { const svAll = DATA.videos.filter(x=>x.stage===v.stage); if (svAll.every(x=>checked.has(x.id))) { burstConfetti(); showToast('🎉 Stage complete: ' + st.title); } }
         render();
       });
       listEl.appendChild(div);
@@ -287,6 +325,7 @@ function render(){
   document.getElementById("bar").style.width = pct + "%";
   document.getElementById("progTxt").textContent = checked.size + "/" + DATA.totalN + " done (" + pct + "%) · showing " + shown + " of " + DATA.totalN;
   initReveal();
+  updateAdvStats();
 }
 
 document.querySelectorAll(".filters button").forEach(b => {
@@ -349,6 +388,7 @@ function initReveal(){
 }
 
 function openPlayer(v){
+  markWatch(v.id);
   const modal = document.getElementById('playerModal');
   const frame = document.getElementById('pmFrame');
   document.getElementById('pmTitle').textContent = v.title;
@@ -439,10 +479,137 @@ function initFX(){
     })();
   }
 }
+
+const AKEY = 'aiMlAdvanceV1';
+function loadAdv(){
+  try {
+    const a = JSON.parse(localStorage.getItem(AKEY) || '{}');
+    return { favs: new Set(a.favs || []), notes: a.notes || {}, watch: a.watch || {} };
+  } catch(e){ return { favs: new Set(), notes: {}, watch: {} }; }
+}
+let adv = loadAdv();
+let sortMode = 'order';
+function saveAdv(){ try { localStorage.setItem(AKEY, JSON.stringify({ favs: [...adv.favs], notes: adv.notes, watch: adv.watch })); } catch(e){} }
+let _toastT = null;
+function showToast(msg){
+  let t = document.querySelector('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg;
+  requestAnimationFrame(()=>t.classList.add('show'));
+  clearTimeout(_toastT);
+  _toastT = setTimeout(()=>t.classList.remove('show'), 3200);
+}
+function markWatch(id){
+  const day = new Date().toISOString().slice(0,10);
+  adv.watch[day] = adv.watch[day] || [];
+  if (!adv.watch[day].includes(id)) adv.watch[day].push(id);
+  saveAdv();
+  updateAdvStats();
+}
+function streakDays(){
+  let streak = 0;
+  const d = new Date();
+  const key = dt => dt.toISOString().slice(0,10);
+  if (!adv.watch[key(d)]) d.setDate(d.getDate()-1);
+  while (adv.watch[key(d)]) { streak++; d.setDate(d.getDate()-1); }
+  return streak;
+}
+function updateAdvStats(){
+  const el = document.getElementById('advStats');
+  if (!el) return;
+  const watchedH = DATA.videos.filter(v=>checked.has(v.id)).reduce((s,v)=>s+v.h,0);
+  const tile = (big, small)=>'<div class="stat"><b>' + big + '</b>' + small + '</div>';
+  el.innerHTML = tile(watchedH.toFixed(1) + 'h', 'watched hours') +
+    tile('🔥 ' + streakDays(), 'day streak') +
+    tile('⭐ ' + adv.favs.size, 'favorites') +
+    tile('📝 ' + Object.keys(adv.notes).length, 'notes saved');
+}
+function burstConfetti(){
+  const colors = ['#ff2e43','#ffffff','#ff6a3d','#ffd166'];
+  for (let i=0;i<46;i++){
+    const p = document.createElement('span');
+    p.className = 'confetti-piece';
+    p.style.left = (44 + Math.random()*12) + '%';
+    p.style.background = colors[i % 4];
+    p.style.setProperty('--dx', (Math.random()*460-230) + 'px');
+    p.style.setProperty('--dy', (130 + Math.random()*280) + 'px');
+    p.style.setProperty('--rot', (Math.random()*720-360) + 'deg');
+    p.style.animationDelay = (Math.random()*0.15) + 's';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 2000);
+  }
+}
+let noteTarget = null;
+function openNote(v){
+  noteTarget = v;
+  document.getElementById('noteTitle').textContent = v.title;
+  document.getElementById('noteText').value = adv.notes[v.id] || '';
+  const m = document.getElementById('noteModal');
+  m.classList.add('open');
+  m.setAttribute('aria-hidden','false');
+  document.getElementById('noteText').focus();
+}
+function closeNote(){
+  const m = document.getElementById('noteModal');
+  if (!m) return;
+  m.classList.remove('open');
+  m.setAttribute('aria-hidden','true');
+}
+function downloadReport(){
+  const lines = [];
+  lines.push('AI/ML Study Report — ' + new Date().toLocaleString());
+  lines.push('Progress: ' + checked.size + '/' + DATA.totalN + ' videos (' + Math.round(checked.size/DATA.totalN*100) + '%)');
+  lines.push('Streak: ' + streakDays() + ' days · Favorites: ' + adv.favs.size + ' · Notes: ' + Object.keys(adv.notes).length);
+  lines.push('');
+  DATA.stages.forEach(st=>{
+    const sv = DATA.videos.filter(v=>v.stage===st.id);
+    const done = sv.filter(v=>checked.has(v.id)).length;
+    lines.push(st.title + ': ' + done + '/' + sv.length + ' done');
+  });
+  lines.push('', 'Favorites:');
+  DATA.videos.filter(v=>adv.favs.has(v.id)).forEach(v=>lines.push('- ' + v.title));
+  lines.push('', 'My Notes:');
+  Object.keys(adv.notes).forEach(id=>{
+    const v = DATA.videos.find(x=>x.id===id);
+    lines.push('- ' + (v ? v.title : id) + ': ' + adv.notes[id]);
+  });
+  lines.push('', 'Free Certificates: see the optional Get Certified cards at the end of each AI/ML stage on the website.');
+  const blob = new Blob([lines.join('\n')], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ai-study-report.txt'; a.click();
+  URL.revokeObjectURL(url);
+}
+function initAdvance(){
+  updateAdvStats();
+  const sortSel = document.getElementById('sortSel');
+  if (sortSel) sortSel.addEventListener('change', e=>{ sortMode = e.target.value; render(); });
+  const rb = document.getElementById('reportBtn');
+  if (rb) rb.addEventListener('click', downloadReport);
+  document.addEventListener('click', e=>{
+    if (e.target.id === 'noteSave') {
+      const txt = document.getElementById('noteText').value.trim();
+      if (noteTarget) { if (txt) adv.notes[noteTarget.id] = txt; else delete adv.notes[noteTarget.id]; saveAdv(); }
+      closeNote();
+      render();
+    }
+    if (e.target.id === 'noteCancel' || (e.target.classList && e.target.classList.contains('nm-backdrop'))) closeNote();
+  });
+  document.addEventListener('keydown', e=>{
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if (e.key === 'r') document.getElementById('randomBtn')?.click();
+    if (e.key === 'c') document.getElementById('continueBtn')?.click();
+  });
+}
+
 initFX();
+initAdvance();
 render();
 </script>
 
 <div id="playerModal" aria-hidden="true"><div class="pm-backdrop"></div><div class="pm-box"><div class="pm-head"><div id="pmTitle"></div><div class="pm-actions"><a id="pmYt" target="_blank" rel="noopener">YouTube ↗</a><button id="pmClose" aria-label="Close player">✕</button></div></div><div class="pm-frame-wrap"><iframe id="pmFrame" title="Video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div></div>
+
+<div id="noteModal" aria-hidden="true"><div class="nm-backdrop"></div><div class="nm-box"><div id="noteTitle"></div><textarea id="noteText" placeholder="Yahan apna note likho… (kya seekha, kahan atak gaye, important points)"></textarea><div class="nm-actions"><button id="noteCancel" type="button">Cancel</button><button id="noteSave" class="saveBtn" type="button">Save note ✓</button></div></div></div>
 </body>
 </html>
