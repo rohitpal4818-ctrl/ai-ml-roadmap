@@ -97,6 +97,46 @@ input[type=text]{cursor:text}}
 @media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
 @media(max-width:560px){.card{flex-wrap:wrap}.play{margin-left:53px}h1{font-size:24px}#search{min-width:160px;flex:1}}
 @media(prefers-reduced-motion:reduce){.card,.stage{opacity:1;transform:none;transition:none}.orb,#bar{animation:none}html{scroll-behavior:auto}}
+
+/* ---- thumbnails / player / artistic minimal ---- */
+.stage{scroll-margin-top:24px}
+.thumb{flex:0 0 252px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;position:relative;background:radial-gradient(300px 160px at 30% 20%,rgba(255,46,67,.35),#111);border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.card:hover .thumb img{transform:scale(1.07)}
+.thumb-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(0,0,0,.55));pointer-events:none}
+.thumb-play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,46,67,.9);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(6px);transition:transform .25s;animation:pulseRing 2.2s infinite}
+.thumb-play:hover{transform:scale(1.14)}
+@keyframes pulseRing{0%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 0 rgba(255,46,67,.45)}70%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 17px rgba(255,46,67,0)}100%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 0 rgba(255,46,67,0)}}
+.thumb-dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;pointer-events:none}
+.thumb.noimg img{display:none}
+.t{font-family:Georgia,'Times New Roman',serif;font-size:16.5px;line-height:1.35}
+.meta{text-transform:uppercase;letter-spacing:.09em;font-size:10px}
+.card .cover,.card .why,.card .split,.card .task{display:none}
+.card.expanded .cover,.card.expanded .why,.card.expanded .split,.card.expanded .task{display:block}
+.card.expanded .cover{font-family:Georgia,serif}
+.card.expanded .why{font-family:Georgia,serif;font-style:italic;font-size:13.5px}
+.more-btn{margin-top:9px;background:transparent;border:1px solid var(--line);color:#ff8b96;border-radius:99px;padding:5px 13px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.more-btn:hover{border-color:var(--red);color:#fff}
+.card.flash{border-color:#fff;box-shadow:0 0 0 2px var(--red),0 0 36px rgba(255,46,67,.55)}
+.quicknav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px;align-items:center}
+.quicknav a,.quicknav button{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted2);text-decoration:none;padding:7px 13px;border-radius:99px;font-size:12px;font-weight:650;cursor:pointer;transition:all .25s;font-family:inherit}
+.quicknav a:hover,.quicknav button:hover{border-color:var(--red);color:#fff;transform:translateY(-1px)}
+.quicknav a.q{border-color:rgba(255,46,67,.6);color:#ffb0b8}
+#randomBtn{background:linear-gradient(135deg,var(--red),#c81e33);color:#fff;border-color:transparent;font-weight:700}
+#playerModal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:16px}
+#playerModal.open{display:flex}
+.pm-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.84);backdrop-filter:blur(10px)}
+.pm-box{position:relative;width:min(980px,100%);background:#0c0c10;border:1px solid rgba(255,46,67,.5);border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(255,46,67,.25);animation:pmIn .35s cubic-bezier(.22,1,.36,1)}
+@keyframes pmIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.pm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;background:linear-gradient(135deg,rgba(255,46,67,.2),transparent)}
+#pmTitle{font-family:Georgia,serif;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-actions{display:flex;gap:8px;align-items:center;flex:none}
+#pmYt{background:var(--red);color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:8px 13px;border-radius:99px}
+#pmClose{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:15px;cursor:pointer}
+.pm-frame-wrap{aspect-ratio:16/9;background:#000}
+.pm-frame-wrap iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:720px){.card{flex-wrap:wrap}.thumb{flex:1 1 100%}.play{margin-left:53px}}
+@media(prefers-reduced-motion:reduce){.thumb-play{animation:none}}
 </style>
 </head>
 <body>
@@ -128,6 +168,11 @@ input[type=text]{cursor:text}}
     <input id="search" type="text" placeholder="Search videos…  ( press / )" autocomplete="off">
   </div>
 
+  <nav class="quicknav" aria-label="Jump to section">
+    <a class="q" href="#stage-Q1">⌁ Maths</a><a class="q" href="#stage-Q2">⌁ Statistics</a><a class="q" href="#stage-Q3">⌁ Comp. Thinking</a><a class="q" href="#stage-Q4">⌁ English</a>
+    <a href="#stage-S1">Python</a><a href="#stage-S2">ML</a><a href="#stage-S3">Deep Learning</a><a href="#stage-S5">LLMs & RAG</a><a href="#stage-S7">Agents</a><a href="#stage-S8">Production</a>
+    <button id="continueBtn" type="button">▶ Continue</button><button id="randomBtn" type="button">🎲 Random video</button>
+  </nav>
   <div id="list"></div>
 
   <div class="gap">
@@ -182,6 +227,7 @@ function render(){
     if (!vids.length) continue;
     const head = document.createElement("div");
     head.className = "stage";
+    head.id = "stage-" + st.id;
     head.innerHTML = '<h2></h2><div class="goal"></div><div class="meta2"></div>' + (st.ext ? '<div class="ext"></div>' : '');
     head.querySelector("h2").textContent = st.title;
     head.querySelector(".goal").textContent = "Goal: " + st.goal;
@@ -197,6 +243,7 @@ function render(){
       const tagCls = "t-" + v.tag;
       div.innerHTML =
         '<div class="num"></div>' +
+        '<div class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" onerror="this.parentElement.classList.add(\'noimg\')"><span class="thumb-shade"></span><button class="thumb-play" type="button" title="Play here">▶</button><span class="thumb-dur">' + v.dur + '</span></div>' +
         '<div class="info">' +
           '<div class="t"></div>' +
           '<div class="meta"></div>' +
@@ -204,8 +251,9 @@ function render(){
           '<div class="why"></div>' +
           (v.split ? '<div class="split"></div>' : '') +
           (v.task ? '<div class="task"></div>' : '') +
+          '<button class="more-btn" type="button">Details +</button>' +
         '</div>' +
-        '<a class="play" target="_blank" rel="noopener">▶ Watch</a>' +
+        '<a class="play" target="_blank" rel="noopener">▶ YouTube</a>' +
         '<input type="checkbox" title="Done"' + (done ? " checked" : "") + '>';
       div.querySelector(".num").textContent = v.pos;
       const titleEl = div.querySelector(".t");
@@ -214,17 +262,21 @@ function render(){
       tg.className = "tag " + tagCls;
       tg.textContent = v.tag;
       titleEl.appendChild(tg);
-      const bits = [v.dur];
+      const bits = [];
       if (v.o > 0) bits.push("original playlist #" + v.o); else bits.push("2026 addition");
       bits.push(v.h.toFixed(1) + "h", (v.h / DATA.totalH * 100).toFixed(1) + "% of path");
       if (v.pub) bits.push("uploaded " + v.pub);
       div.querySelector(".meta").textContent = bits.join(" · ");
-      div.querySelector(".cover").textContent = "Covers: " + v.covers;
-      div.querySelector(".why").textContent = "Why here: " + v.why;
+      div.querySelector(".cover").textContent = "✦ " + v.covers;
+      div.querySelector(".why").textContent = "Why this spot — " + v.why;
       if (v.split) div.querySelector(".split").textContent = "Split: " + v.split;
       if (v.task) div.querySelector(".task").textContent = "Project: " + v.task;
       const a = div.querySelector("a.play");
       a.href = "https://www.youtube.com/watch?v=" + v.id;
+      div.dataset.vid = v.id;
+      div.querySelector(".thumb-play").addEventListener("click", () => openPlayer(v));
+      const mb = div.querySelector(".more-btn");
+      if (mb) mb.addEventListener("click", () => { div.classList.toggle("expanded"); mb.textContent = div.classList.contains("expanded") ? "Details −" : "Details +"; });
       div.querySelector("input").addEventListener("change", e => {
         if (e.target.checked) checked.add(v.id); else checked.delete(v.id);
         localStorage.setItem(KEY, JSON.stringify([...checked]));
@@ -297,7 +349,40 @@ function initReveal(){
   }, {threshold:.06, rootMargin:'0px 0px -3% 0px'});
   document.querySelectorAll('.card,.stage').forEach(el=>_revealObs.observe(el));
 }
+
+function openPlayer(v){
+  const modal = document.getElementById('playerModal');
+  const frame = document.getElementById('pmFrame');
+  document.getElementById('pmTitle').textContent = v.title;
+  document.getElementById('pmYt').href = 'https://www.youtube.com/watch?v=' + v.id;
+  frame.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1';
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+function closePlayer(){
+  const modal = document.getElementById('playerModal');
+  const frame = document.getElementById('pmFrame');
+  frame.removeAttribute('src');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
 function initFX(){
+  const _modal = document.getElementById('playerModal');
+  document.addEventListener('click', e=>{ if (e.target.id === 'pmClose' || e.target.classList.contains('pm-backdrop')) closePlayer(); });
+  document.addEventListener('keydown', e=>{ if (e.key === 'Escape') closePlayer(); });
+  document.getElementById('randomBtn')?.addEventListener('click', ()=>{
+    const pool = DATA.videos.filter(x=>!checked.has(x.id));
+    const src = pool.length ? pool : DATA.videos;
+    openPlayer(src[Math.floor(Math.random()*src.length)]);
+  });
+  document.getElementById('continueBtn')?.addEventListener('click', ()=>{
+    const next = DATA.videos.find(x=>!checked.has(x.id));
+    if (!next) { alert('All videos done. Shabash! 🏆'); return; }
+    const el = document.querySelector('[data-vid="' + next.id + '"]');
+    if (el) { el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 2000); }
+  });
   const searchEl = document.getElementById('search');
   if (searchEl) {
     searchEl.addEventListener('input', e=>{ searchQuery = e.target.value.trim().toLowerCase(); render(); });
@@ -359,5 +444,7 @@ function initFX(){
 initFX();
 render();
 </script>
+
+<div id="playerModal" aria-hidden="true"><div class="pm-backdrop"></div><div class="pm-box"><div class="pm-head"><div id="pmTitle"></div><div class="pm-actions"><a id="pmYt" target="_blank" rel="noopener">YouTube ↗</a><button id="pmClose" aria-label="Close player">✕</button></div></div><div class="pm-frame-wrap"><iframe id="pmFrame" title="Video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div></div>
 </body>
 </html>
