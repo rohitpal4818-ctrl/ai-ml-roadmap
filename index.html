@@ -248,6 +248,31 @@ input[type=text]{cursor:text}}
 /* ---- auto-complete toggle (read-only indicator) ---- */
 input[type=checkbox]:disabled{opacity:1;pointer-events:none}
 .auto-note{font-size:12px;color:#ff8b96;margin:-4px 0 12px;font-weight:650}
+
+/* ---- PREMIUM v3: hero ring, stage bars, thumb progress, refined type ---- */
+body{background:radial-gradient(1000px 520px at 12% -5%,rgba(255,46,67,.16),transparent 60%),radial-gradient(900px 520px at 92% 0%,rgba(255,106,61,.08),transparent 60%),#050507}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+.wrap{z-index:1}
+h1{font-size:clamp(32px,5.4vw,54px);font-weight:900;letter-spacing:-1px;line-height:1.08;background:linear-gradient(100deg,#fff 25%,#ffd7db 50%,var(--red) 78%,var(--red2) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:heroShine 7s ease-in-out infinite alternate}
+@keyframes heroShine{from{background-position:0% 0}to{background-position:90% 0}}
+.hero-progress{display:flex;align-items:center;gap:18px;padding:16px 20px;margin-bottom:18px;background:linear-gradient(135deg,rgba(255,46,67,.12),rgba(255,255,255,.03));border:1px solid rgba(255,46,67,.35);border-radius:20px;backdrop-filter:blur(14px);box-shadow:0 16px 44px rgba(0,0,0,.4)}
+.ring{width:78px;height:78px;flex:none;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:9}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:9;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 0 8px rgba(255,46,67,.7))}
+#ringPct{font-size:26px;font-weight:900;color:#fff;line-height:1}
+.ring-label{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff8b96;margin-top:4px}
+.ring-text{font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--muted2);line-height:1.5}
+.stage-bar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:11px}
+.stage-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:99px;box-shadow:0 0 12px rgba(255,46,67,.65);transition:width .7s cubic-bezier(.22,1,.36,1)}
+.stage-done{border-color:rgba(255,46,67,.65)!important;box-shadow:0 0 0 1px rgba(255,46,67,.35),0 14px 40px rgba(255,46,67,.15)}
+.stage-done h2::after{content:"  ✓ Complete";color:#7dd87d;font-size:12px;font-family:'Segoe UI',sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.thumb-progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.22);z-index:4}
+.thumb-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red2));box-shadow:0 0 10px rgba(255,46,67,.85);transition:width .5s}
+.card{border-radius:20px}
+.card:hover{box-shadow:0 18px 44px rgba(255,46,67,.16),0 0 0 1px rgba(255,46,67,.25)}
+.t{font-size:17px}
+.cert-card{border-radius:20px}
+@media(prefers-reduced-motion:reduce){h1{animation:none}.thumb-progress span,.stage-bar span,.ring-fg{transition:none}}
 </style>
 </head>
 <body>
@@ -259,6 +284,11 @@ input[type=checkbox]:disabled{opacity:1;pointer-events:none}
   <h1>🎬 My AI Engineer Playlist — Beginner → Top 1% (All 91)</h1>
   
 
+  <div class="hero-progress">
+    <svg class="ring" viewBox="0 0 100 100"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff2e43"/><stop offset="100%" stop-color="#ff6a3d"/></linearGradient></defs><circle class="ring-bg" cx="50" cy="50" r="42"></circle><circle class="ring-fg" id="ringFg" cx="50" cy="50" r="42"></circle></svg>
+    <div><div id="ringPct">0%</div><div class="ring-label">Course Complete</div></div>
+    <div class="ring-text" id="ringText">Start watching — toggle turns ON only at 100% ✓</div>
+  </div>
   <div class="box">
     <b>Reality check:</b> the 91 videos are <b>679 hours</b> of video. At 9h/day that is 75 days of pure watching, before a single project. The <b>core path is 249h</b>. Watching everything in one pass is the slowest way to learn this. Qualifier exam ki taiyari ke liye upar wala <b>🎓 IITM BS Qualifier</b> button dabao — uska page alag hai.
   </div>
@@ -353,7 +383,10 @@ function render(){
     head.innerHTML = '<h2></h2><div class="goal"></div><div class="meta2"></div>' + (st.ext ? '<div class="ext"></div>' : '');
     head.querySelector("h2").textContent = st.title;
     head.querySelector(".goal").textContent = "Goal: " + st.goal;
-    head.querySelector(".meta2").textContent = st.n + " videos · " + st.h.toFixed(1) + "h · core " + st.core.toFixed(1) + "h";
+    const doneCount = DATA.videos.filter(x=>x.stage===st.id && checked.has(x.id)).length;
+    head.querySelector(".meta2").textContent = st.n + " videos · " + st.h.toFixed(1) + "h · core " + st.core.toFixed(1) + "h · Done " + doneCount + "/" + st.n;
+    head.insertAdjacentHTML('beforeend','<div class="stage-bar"><span style="width:' + Math.round(doneCount/st.n*100) + '%"></span></div>');
+    if (doneCount === st.n) head.classList.add('stage-done');
     if (st.ext) head.querySelector(".ext").textContent = "↳ " + st.ext;
     listEl.appendChild(head);
 
@@ -366,7 +399,7 @@ function render(){
       const tagCls = "t-" + v.tag;
       div.innerHTML =
         '<div class="num"></div>' +
-        '<div class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" onerror="this.parentElement.classList.add(\'noimg\')"><span class="thumb-shade"></span><button class="thumb-play" type="button" title="Play here">▶</button><span class="thumb-dur">' + v.dur + '</span>' + (locked ? '<span class="lock-overlay">🔒 Locked</span>' : '') + '</div>' +
+        '<div class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" onerror="this.parentElement.classList.add(\'noimg\')"><span class="thumb-shade"></span><button class="thumb-play" type="button" title="Play here">▶</button><span class="thumb-dur">' + v.dur + '</span>' + '<span class="thumb-progress"><span style="width:' + (checked.has(v.id) ? 100 : Math.min(99, Math.round(((adv.watchPos||{})[v.id]||0)/v.sec*100))) + '%"></span></span>' + (locked ? '<span class="lock-overlay">🔒 Locked</span>' : '') + '</div>' +
         '<div class="info">' +
           '<div class="t"></div>' +
           '<div class="meta"></div>' +
@@ -534,13 +567,12 @@ function trackTick(){
   if (!ytPlayer || !ytPlayer.getCurrentTime || !currentVideo) return;
   let t = 0;
   try { t = ytPlayer.getCurrentTime() || 0; } catch(err){ return; }
-  if (lastPos !== null) {
-    const delta = t - lastPos;
-    if (delta > 0 && delta <= 5) addWatchSecs(currentVideo.id, delta);
-  }
   lastPos = t;
-  const secs = (adv.watchSecs && adv.watchSecs[currentVideo.id]) || 0;
-  if (secs >= 0.9 * currentVideo.sec) completeVideo(currentVideo, 'progress');
+  if (!checked.has(currentVideo.id)) {
+    adv.watchPos = adv.watchPos || {};
+    const prev = adv.watchPos[currentVideo.id] || 0;
+    if (t > prev) { adv.watchPos[currentVideo.id] = t; saveAdv(); }
+  }
 }
 function addWatchSecs(id, delta){
   adv.watchSecs = adv.watchSecs || {};
@@ -597,10 +629,6 @@ function closePlayer(){
   clearInterval(trackTimer); trackTimer = null;
   const modal = document.getElementById('playerModal');
   try { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
-  if (!ytPlayer && currentVideo) {
-    const elapsed = (Date.now() - playStartWall) / 1000;
-    if (elapsed >= 0.9 * currentVideo.sec) completeVideo(currentVideo, 'progress');
-  }
   if (!ytPlayer) {
     const frame = document.getElementById('pmFrame');
     if (frame) frame.removeAttribute('src');
@@ -689,12 +717,12 @@ const AKEY = 'aiMlAdvanceV1';
 function loadAdv(){
   try {
     const a = JSON.parse(localStorage.getItem(AKEY) || '{}');
-    return { favs: new Set(a.favs || []), notes: a.notes || {}, watch: a.watch || {}, watchSecs: a.watchSecs || {} };
+    return { favs: new Set(a.favs || []), notes: a.notes || {}, watch: a.watch || {}, watchSecs: a.watchSecs || {}, watchPos: a.watchPos || {} };
   } catch(e){ return { favs: new Set(), notes: {}, watch: {} }; }
 }
 let adv = loadAdv();
 let sortMode = 'order';
-function saveAdv(){ try { localStorage.setItem(AKEY, JSON.stringify({ favs: [...adv.favs], notes: adv.notes, watch: adv.watch, watchSecs: adv.watchSecs || {} })); } catch(e){} }
+function saveAdv(){ try { localStorage.setItem(AKEY, JSON.stringify({ favs: [...adv.favs], notes: adv.notes, watch: adv.watch, watchSecs: adv.watchSecs || {}, watchPos: adv.watchPos || {} })); } catch(e){} }
 let _toastT = null;
 function showToast(msg){
   let t = document.querySelector('.toast');
@@ -728,6 +756,12 @@ function updateAdvStats(){
     tile('🔥 ' + streakDays(), 'day streak') +
     tile('⭐ ' + adv.favs.size, 'favorites') +
     tile('📝 ' + Object.keys(adv.notes).length, 'notes saved');
+  const pctDone = DATA.totalN ? Math.round(checked.size / DATA.totalN * 100) : 0;
+  const ringFg = document.getElementById('ringFg');
+  if (ringFg) ringFg.style.strokeDashoffset = String(264 * (1 - pctDone/100));
+  const rp = document.getElementById('ringPct'); if (rp) rp.textContent = pctDone + '%';
+  const rt = document.getElementById('ringText');
+  if (rt) rt.textContent = pctDone >= 100 ? '🏆 All complete — superb!' : (pctDone + '% done · ' + (DATA.totalN - checked.size) + ' videos left · toggle ON only at 100% watched ✓');
 }
 function burstConfetti(){
   const colors = ['#ff2e43','#ffffff','#ff6a3d','#ffd166'];
