@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IITM BS Qualifier Resources — Maths · Statistics · CT · English</title>
 <style>
@@ -434,31 +435,39 @@ window.onYouTubeIframeAPIReady = function(){
   if (ytPending) { const v = ytPending; ytPending = null; startPlayerById(v); }
 };
 function startPlayerById(v){
+  if (ytPlayer) { try { ytPlayer.destroy(); } catch(e){} ytPlayer = null; }
   let frame = document.getElementById('pmFrame');
-  if (!frame) return;
-  if (frame.tagName === 'IFRAME' && frame.getAttribute('src')) {
+  if (!frame || frame.tagName === 'IFRAME') {
     const div = document.createElement('div');
     div.id = 'pmFrame';
-    frame.replaceWith(div);
+    if (frame) frame.replaceWith(div);
+    else document.querySelector('.pm-frame-wrap')?.appendChild(div);
     frame = div;
   }
-  if (!ytPlayer) {
-    const vars = { autoplay: 1, rel: 0, modestbranding: 1 };
-    if (location.origin && location.origin.startsWith('http')) vars.origin = location.origin;
-    ytPlayer = new YT.Player(frame, { videoId: v.id, playerVars: vars, events: { onStateChange: onPlayerState } });
-  } else {
-    try { ytPlayer.loadVideoById(v.id); } catch(e){ frame.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1'; }
-  }
+  const vars = { autoplay: 1, rel: 0, modestbranding: 1 };
+  if (location.origin && location.origin.startsWith('http')) vars.origin = location.origin;
+  ytPlayer = new YT.Player(frame, { videoId: v.id, playerVars: vars, events: { onStateChange: onPlayerState } });
 }
 function onPlayerState(e){
   if (!currentVideo) return;
+  try {
+    const vid = e.target && e.target.getVideoData ? e.target.getVideoData().video_id : null;
+    if (vid && vid !== currentVideo.id) return;
+  } catch(err){}
   if (e.data === YT.PlayerState.PLAYING) {
     lastPos = null;
     clearInterval(trackTimer);
     trackTimer = setInterval(trackTick, 2000);
   } else {
     clearInterval(trackTimer); trackTimer = null;
-    if (e.data === YT.PlayerState.ENDED) completeVideo(currentVideo, 'ended');
+    if (e.data === YT.PlayerState.ENDED) {
+      let nearEnd = true;
+      try {
+        const d = e.target.getDuration(), t = e.target.getCurrentTime();
+        if (d > 0 && !(t >= d - 2)) nearEnd = false;
+      } catch(err){}
+      if (nearEnd) completeVideo(currentVideo, 'ended');
+    }
   }
 }
 function trackTick(){
