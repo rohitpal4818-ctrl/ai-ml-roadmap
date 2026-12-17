@@ -1,9 +1,7 @@
-﻿# AI/ML Engineer Roadmap + IITM BS Qualifier Resources
+﻿# AI/ML Roadmap + IITM BS Qualifier (two separate pages)
 
-Interactive tracker: **107 curated YouTube videos** — IIT Madras BS Qualifier
-subjects (Mathematics, Statistics, Computational Thinking, English) first,
-followed by a full basic-to-advanced AI/ML engineer path (Python, ML, Deep
-Learning, LLMs, RAG, Agents, MLOps). Tick videos off to track your progress
-(saved locally in your browser; export/import included).
+- **AI/ML Roadmap:** https://rohitpal4818-ctrl.github.io/ai-ml-roadmap/ (91 videos, basic to advanced)
+- **IITM BS Qualifier:** https://rohitpal4818-ctrl.github.io/ai-ml-roadmap/qualifier.html (Maths, Statistics, Computational Thinking, English — 16 resources)
 
-Live page: https://rohitpal4818-ctrl.github.io/ai-ml-roadmap/
+Premium black-red liquid UI, thumbnails with inline video player (or open on YouTube),
+search, scroll animations, custom cursor, and per-browser progress tracking (export/import included).

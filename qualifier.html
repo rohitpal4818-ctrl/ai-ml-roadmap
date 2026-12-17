@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IITM BS Qualifier Resources — Maths · Statistics · CT · English</title>
+<style>
+.pagenav{margin-bottom:14px}
+.pagenav a{font-size:13px;padding:9px 17px}
+.pagenav a.active{background:linear-gradient(135deg,var(--red),#c81e33);color:#fff;border-color:transparent;font-weight:800;box-shadow:0 6px 22px rgba(255,46,67,.4)}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#050507;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.07);--line:rgba(255,255,255,.1);--red:#ff2e43;--red2:#ff6a3d;--text:#f6f6f8;--muted:#9c9ca6;--muted2:#c7c7cf}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;padding:34px 16px 60px;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:#0a0a0d}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--red),#7a1622);border-radius:99px;border:2px solid #0a0a0d}
+.bg-orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:radial-gradient(900px 500px at 15% -5%,rgba(255,46,67,.16),transparent 60%),radial-gradient(800px 500px at 90% 10%,rgba(255,106,61,.1),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(255,46,67,.12),transparent 60%),#050507}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:orbFloat 14s ease-in-out infinite}
+.orb-1{width:380px;height:380px;background:rgba(255,46,67,.35);top:-120px;left:-80px}
+.orb-2{width:300px;height:300px;background:rgba(255,255,255,.14);top:35%;right:-120px;animation-delay:-5s}
+.orb-3{width:340px;height:340px;background:rgba(255,46,67,.22);bottom:-140px;left:35%;animation-delay:-9s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.12)}}
+#topProgress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:9998;background:linear-gradient(90deg,var(--red),var(--red2),#fff);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px rgba(255,46,67,.8)}
+.wrap{max-width:980px;margin:0 auto;position:relative}
+h1{font-size:30px;line-height:1.18;margin-bottom:6px;letter-spacing:-.5px;background:linear-gradient(100deg,#fff 30%,#ffd7db 55%,var(--red) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px;line-height:1.6}
+.box{background:linear-gradient(135deg,rgba(255,46,67,.12),rgba(255,255,255,.03));border:1px solid rgba(255,46,67,.35);border-radius:16px;padding:14px 17px;margin-bottom:16px;font-size:13px;line-height:1.65;color:var(--muted2);backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(255,46,67,.08)}
+.box b{color:#fff}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 15px;font-size:12px;color:var(--muted);backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-2px);border-color:rgba(255,46,67,.5)}
+.stat b{display:block;font-size:19px;color:#fff;font-weight:700}
+#barWrap{height:10px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:7px}
+#bar{height:100%;width:0%;background:linear-gradient(90deg,var(--red),var(--red2));background-size:200% 100%;box-shadow:0 0 14px rgba(255,46,67,.7);transition:width .5s cubic-bezier(.22,1,.36,1);animation:barShine 2.4s linear infinite}
+@keyframes barShine{to{background-position:200% 0}}
+#progTxt{font-size:13px;color:var(--muted2);margin-bottom:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.filters button{background:var(--panel);border:1px solid var(--line);color:var(--muted2);padding:9px 15px;border-radius:99px;font-size:12.5px;cursor:pointer;backdrop-filter:blur(10px);transition:all .25s;position:relative;overflow:hidden}
+.filters button:hover{border-color:rgba(255,46,67,.55);color:#fff;transform:translateY(-1px)}
+.filters button.on{background:linear-gradient(135deg,var(--red),#c81e33);border-color:transparent;color:#fff;font-weight:700;box-shadow:0 6px 22px rgba(255,46,67,.45)}
+#search{background:var(--panel);border:1px solid var(--line);color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;outline:none;min-width:210px;backdrop-filter:blur(10px);transition:border-color .25s,box-shadow .25s}
+#search:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,46,67,.25)}
+#search::placeholder{color:#6d6d78}
+.stage{margin:30px 0 10px;padding:18px 20px;background:linear-gradient(135deg,rgba(255,46,67,.1),rgba(255,255,255,.03));border:1px solid var(--line);border-left:4px solid var(--red);border-radius:18px;backdrop-filter:blur(12px);box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.stage h2{font-size:18px;color:#fff;letter-spacing:-.2px}
+.stage .goal{font-size:13px;color:var(--muted2);margin-top:7px;line-height:1.6}
+.stage .meta2{font-size:12px;color:#ff8b96;margin-top:7px;font-weight:600}
+.stage .ext{font-size:12px;color:#ffb0b8;margin-top:7px;line-height:1.55}
+.card{display:flex;align-items:flex-start;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s,background .3s}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.card:hover{transform:translateY(-3px) scale(1.005);border-color:rgba(255,46,67,.55);background:var(--panel2);box-shadow:0 14px 36px rgba(255,46,67,.14)}
+.card:hover::before{transform:translateX(120%)}
+.card.done{opacity:.48}
+.card.done .t{text-decoration:line-through}
+.num{min-width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#1b1b21,#0c0c10);border:1px solid rgba(255,46,67,.45);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.4)}
+.card.done .num{background:linear-gradient(145deg,var(--red),#8f1220);border-color:transparent}
+.info{flex:1;min-width:0}
+.t{font-size:14.5px;font-weight:650;line-height:1.45;color:#fff}
+.meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+.cover{font-size:12.5px;color:#b9b9c2;margin-top:6px;line-height:1.55}
+.why{font-size:12px;color:#ff8b96;margin-top:4px;line-height:1.55}
+.split{font-size:12px;color:#ffd166;margin-top:4px;line-height:1.55}
+.task{font-size:12px;color:#ffb0b8;margin-top:4px;line-height:1.55}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;padding:3px 8px;border-radius:99px;margin-left:7px;vertical-align:1px}
+.t-CORE{background:linear-gradient(135deg,var(--red),#c81e33);color:#fff;box-shadow:0 3px 10px rgba(255,46,67,.4)}
+.t-SPLIT{background:#fff;color:#111}
+.t-ALT{background:#2e2e38;color:#d6d6df;border:1px solid var(--line)}
+.t-OPTIONAL{background:#1d1d24;color:#8f8f9b;border:1px solid var(--line)}
+.t-EXAM{background:#3d0a12;color:#ff8b96;border:1px solid rgba(255,46,67,.4)}
+a.play{background:linear-gradient(135deg,var(--red),#c81e33);color:#fff;text-decoration:none;padding:9px 14px;border-radius:99px;font-weight:700;font-size:12px;white-space:nowrap;margin-top:2px;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(255,46,67,.35);transition:transform .25s,box-shadow .25s}
+a.play:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 28px rgba(255,46,67,.55)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:46px;height:26px;border-radius:99px;background:#222229;border:1px solid var(--line);cursor:pointer;margin-top:6px;position:relative;transition:background .3s,border-color .3s;flex:none}
+input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.22,1,.36,1);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+input[type=checkbox]:checked{background:linear-gradient(135deg,var(--red),var(--red2));border-color:transparent}
+input[type=checkbox]:checked::after{transform:translateX(20px)}
+#reset,.actions button{background:var(--panel);border:1px solid var(--line);color:var(--muted2);padding:10px 16px;border-radius:99px;cursor:pointer;font-size:13px;backdrop-filter:blur(10px);transition:all .25s;position:relative;overflow:hidden}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.actions label{background:var(--panel);border:1px solid var(--line);color:var(--muted2);padding:10px 16px;border-radius:99px;cursor:pointer;font-size:13px;backdrop-filter:blur(10px);transition:all .25s;position:relative;overflow:hidden;display:inline-block}
+#reset:hover,.actions button:hover,.actions label:hover{border-color:rgba(255,46,67,.6);color:#fff;transform:translateY(-1px)}
+#note{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.55}
+.gap{margin-top:32px;background:linear-gradient(160deg,rgba(255,46,67,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(12px)}
+.gap h2{font-size:17px;color:#fff;margin-bottom:9px}
+.gap ul{margin-left:18px;font-size:13px;line-height:1.75;color:#b9b9c2}
+.gap li b{color:#fff}
+.card,.stage{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s,background .3s}
+.card.revealed,.stage.revealed{opacity:1;transform:none}
+.card.done{transition:opacity .65s,transform .65s}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:translate(-50%,-50%) scale(0);animation:rippleAnim .65s ease-out forwards;pointer-events:none;z-index:5}
+@keyframes rippleAnim{to{transform:translate(-50%,-50%) scale(4);opacity:0}}
+#toTop{position:fixed;right:22px;bottom:22px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,46,67,.5);background:linear-gradient(145deg,rgba(255,46,67,.9),rgba(160,18,36,.9));color:#fff;font-size:19px;cursor:pointer;z-index:9990;opacity:0;pointer-events:none;transform:translateY(12px);transition:all .35s cubic-bezier(.22,1,.36,1);box-shadow:0 10px 30px rgba(255,46,67,.45);backdrop-filter:blur(8px)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{transform:translateY(-3px) scale(1.06)}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;border-radius:50%;z-index:9999}
+.cursor-dot{width:7px;height:7px;background:var(--red);box-shadow:0 0 10px rgba(255,46,67,.9)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(255,46,67,.75);transition:opacity .3s}
+@media(pointer:fine){body,a,button,label,input[type=checkbox],.card{cursor:none}
+input[type=text]{cursor:text}}
+@media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+@media(max-width:560px){.card{flex-wrap:wrap}.play{margin-left:53px}h1{font-size:24px}#search{min-width:160px;flex:1}}
+@media(prefers-reduced-motion:reduce){.card,.stage{opacity:1;transform:none;transition:none}.orb,#bar{animation:none}html{scroll-behavior:auto}}
+
+/* ---- thumbnails / player / artistic minimal ---- */
+.stage{scroll-margin-top:24px}
+.thumb{flex:0 0 252px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;position:relative;background:radial-gradient(300px 160px at 30% 20%,rgba(255,46,67,.35),#111);border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.card:hover .thumb img{transform:scale(1.07)}
+.thumb-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(0,0,0,.55));pointer-events:none}
+.thumb-play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,46,67,.9);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(6px);transition:transform .25s;animation:pulseRing 2.2s infinite}
+.thumb-play:hover{transform:scale(1.14)}
+@keyframes pulseRing{0%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 0 rgba(255,46,67,.45)}70%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 17px rgba(255,46,67,0)}100%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 0 rgba(255,46,67,0)}}
+.thumb-dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;pointer-events:none}
+.thumb.noimg img{display:none}
+.t{font-family:Georgia,'Times New Roman',serif;font-size:16.5px;line-height:1.35}
+.meta{text-transform:uppercase;letter-spacing:.09em;font-size:10px}
+.card .cover,.card .why,.card .split,.card .task{display:none}
+.card.expanded .cover,.card.expanded .why,.card.expanded .split,.card.expanded .task{display:block}
+.card.expanded .cover{font-family:Georgia,serif}
+.card.expanded .why{font-family:Georgia,serif;font-style:italic;font-size:13.5px}
+.more-btn{margin-top:9px;background:transparent;border:1px solid var(--line);color:#ff8b96;border-radius:99px;padding:5px 13px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.more-btn:hover{border-color:var(--red);color:#fff}
+.card.flash{border-color:#fff;box-shadow:0 0 0 2px var(--red),0 0 36px rgba(255,46,67,.55)}
+.quicknav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px;align-items:center}
+.quicknav a,.quicknav button{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted2);text-decoration:none;padding:7px 13px;border-radius:99px;font-size:12px;font-weight:650;cursor:pointer;transition:all .25s;font-family:inherit}
+.quicknav a:hover,.quicknav button:hover{border-color:var(--red);color:#fff;transform:translateY(-1px)}
+.quicknav a.q{border-color:rgba(255,46,67,.6);color:#ffb0b8}
+#randomBtn{background:linear-gradient(135deg,var(--red),#c81e33);color:#fff;border-color:transparent;font-weight:700}
+#playerModal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:16px}
+#playerModal.open{display:flex}
+.pm-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.84);backdrop-filter:blur(10px)}
+.pm-box{position:relative;width:min(980px,100%);background:#0c0c10;border:1px solid rgba(255,46,67,.5);border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(255,46,67,.25);animation:pmIn .35s cubic-bezier(.22,1,.36,1)}
+@keyframes pmIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.pm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;background:linear-gradient(135deg,rgba(255,46,67,.2),transparent)}
+#pmTitle{font-family:Georgia,serif;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-actions{display:flex;gap:8px;align-items:center;flex:none}
+#pmYt{background:var(--red);color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:8px 13px;border-radius:99px}
+#pmClose{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:15px;cursor:pointer}
+.pm-frame-wrap{aspect-ratio:16/9;background:#000}
+.pm-frame-wrap iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:720px){.card{flex-wrap:wrap}.thumb{flex:1 1 100%}.play{margin-left:53px}}
+@media(prefers-reduced-motion:reduce){.thumb-play{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div id="topProgress"></div>
+<button id="toTop" title="Back to top" aria-label="Back to top">↑</button>
+<div class="wrap">
+  <nav class="quicknav pagenav"><a href="index.html">🤖 AI/ML Roadmap</a><a class="active" href="qualifier.html">🎓 IITM BS Qualifier</a></nav>
+  <h1>🎓 IITM BS Qualifier — Exam Resources (All 16)</h1>
+  <div class="sub">IIT Madras BS Qualifier exam ke 4 subjects ke resources — Mathematics, Statistics, Computational Thinking aur English. Pehle har subject ka CORE one-shot pura dekho, phir weak topic ka backup video. Ye page AI/ML roadmap se alag hai — wapas jane ke liye neeche wala button dabao.</div>
+
+  <div class="box">
+    <b>Exam first:</b> official qualifier courses (tumhare IITM portal mein) hi 100% syllabus hain — ye page unhi topics ke best free revision resources ka collection hai. Har subject mein pehle <b>CORE one-shot</b> dekho, phir <b>PYQs</b>, phir weak topic ka backup video.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>16</b>videos</div>
+    <div class="stat"><b>32h</b>total video</div>
+    <div class="stat"><b>17h</b>core path</div>
+    <div class="stat"><b>4</b>stages</div>
+    <div class="stat"><b>0</b>videos skipped</div>
+  </div>
+
+  <div id="barWrap"><div id="bar"></div></div>
+  <div id="progTxt">0/16 done</div>
+
+  <div class="filters">
+    <button data-f="all" class="on">All 16</button>
+    <button data-f="core">Core only (6)</button>
+    <button data-f="nocert">No exam courses (16)</button>
+    <input id="search" type="text" placeholder="Search videos…  ( press / )" autocomplete="off">
+  </div>
+
+  <nav class="quicknav" aria-label="Jump to section">
+    <a class="q" href="#stage-Q1">⌁ Maths</a><a class="q" href="#stage-Q2">⌁ Statistics</a><a class="q" href="#stage-Q3">⌁ Comp. Thinking</a><a class="q" href="#stage-Q4">⌁ English</a>
+    <button id="continueBtn" type="button">▶ Continue</button><button id="randomBtn" type="button">🎲 Random video</button>
+  </nav>
+  <div id="list"></div>
+
+  <div class="gap">
+    <h2>📌 Qualifier exam ke liye golden rules</h2>
+    <ul>
+      <li><b>Portal courses = source of truth.</b> Exam unhi lectures se banta hai — YouTube one-shots sirf revision/PYQ practice ke liye hain.</li>
+      <li><b>Pehle concepts, phir PYQs.</b> Har subject ka CORE video dekhne ke baad usi topic ke previous-year questions solve karo.</li>
+      <li><b>Maths weak hai toh College Algebra backup</b> se sirf weak chapters (quadratic, functions, logs) dekho — pura course nahi.</li>
+      <li><b>Bayes' theorem</b> Statistics ka sabse scoring tricky topic hai — Gate Smashers wala video ek baar pakka dekho.</li>
+      <li><b>English mein para-jumbles/cloze</b> practice se aate hain — marathon video se roz 20 minute practice karo.</li>
+    </ul>
+  </div>
+
+  <div class="actions">
+    <button id="export">⬇ Export my progress</button>
+    <label for="import">⬆ Import progress</label>
+    <input id="import" type="file" accept=".json,application/json" hidden>
+    <button id="reset">Reset progress</button>
+  </div>
+  <div id="note">Progress is saved in <b>this browser only</b> — each person keeps their own ticks. Export to back it up or move it to another device.</div>
+
+<script>
+const DATA = {"stages":[{"id":"Q1","title":"Qualifier — Mathematics","goal":"Numbers, polynomials, linear & quadratic equations, functions & graphs, sets/Venn, exponents & logarithms, sequences & series, geometry and coordinate-geometry basics.","ext":"Syllabus source: your photo (IITM BS Qualifier). Primary: qualifier one-shot; backup: full College Algebra for weak topics.","n":4,"h":15.56,"core":8.5},{"id":"Q2","title":"Qualifier — Statistics","goal":"Data types, frequency tables, mean/median/mode, range/variance/SD, histograms & boxplots, probability, independent/dependent events, conditional probability & Bayes' theorem.","ext":"Probability/Bayes weak hai toh Gate Smashers lectures specifically dekho.","n":4,"h":5.32,"core":4.36},{"id":"Q3","title":"Qualifier — Computational Thinking","goal":"Problem-solving, flowcharts & pseudocode, algorithms, binary/decimal number systems, logic gates, Python-like logic: variables, if-else, loops, functions & scope, searching/sorting concepts.","ext":"Python logic ke liye Stage 1 wala CS50P bhi kaam aayega. Ye section qualifier-specific rapid revision hai.","n":4,"h":4.82,"core":2.19},{"id":"Q4","title":"Qualifier — English","goal":"Reading comprehension, vocabulary (synonyms/antonyms/usage), grammar (subject-verb agreement, tenses, prepositions, conjunctions, sentence correction), para jumbles, error spotting, cloze tests.","ext":"Pehle qualifier one-shot pura dekho, phir weak topic (para jumble / cloze) ka special video.","n":4,"h":6.05,"core":2.17}],"videos":[{"pos":1,"o":0,"id":"WnAxKgCkalU","title":"Complete Qualifier Mathematics in 1.5 Hours | IIT Madras BS Degree","sec":6364,"stage":"Q1","tag":"CORE","covers":"Pura qualifier Maths syllabus in one sitting: numbers, polynomials, linear/quadratic, functions, sets, exponents-logs, sequences, geometry basics","why":"Qualifier ke liye bana specifically. Pehle ye dekho, phir weak topics backup se.","split":"","task":"","h":1.77,"dur":"1:46:04","pub":"5mo ago"},{"pos":2,"o":0,"id":"7vgBEuLPAsA","title":"Maths 1 One-Shot Video for IITM Qualifier | Graded Assignments & PYQs Solved","sec":24228,"stage":"Q1","tag":"CORE","covers":"Maths 1 concepts + graded assignment questions + previous-year questions solved step by step","why":"Exam pattern samajhne ke liye PYQs wala section sabse important hai.","split":"Ek baar mein mat dekho — har topic ke baad uske PYQs solve karo.","task":"","h":6.73,"dur":"6:43:48","pub":"1y ago"},{"pos":3,"o":0,"id":"LwCRRUa8yTU","title":"College Algebra — Full Course","sec":24227,"stage":"Q1","tag":"ALT","covers":"Polynomials & rational expressions, linear equations/inequalities, quadratic equations & functions, functions & graphs, exponents & logarithms, sequences & series","why":"Koi topic weak hai toh iska relevant chapter dekho. Algebra portion ka backup spine.","split":"Pura course mat dekho — sirf weak chapters (quadratic, functions, logs) chuno.","task":"","h":6.73,"dur":"6:43:47","pub":"6y ago"},{"pos":4,"o":0,"id":"WEC6jPWvoj8","title":"W1_L1: Natural numbers & their operations — IIT Madras (Official)","sec":1182,"stage":"Q1","tag":"OPTIONAL","covers":"Official IIT Madras BS lecture: number types & operations fundamentals","why":"Exam banane walo ki apni teaching style dekhne ke liye official sample.","split":"","task":"","h":0.33,"dur":"19:42","pub":"1y ago"},{"pos":5,"o":0,"id":"TXTH8qRR200","title":"Complete Qualifier Stats 1 Oneshot | Week 1–4 | Gen-Z IITian","sec":3270,"stage":"Q2","tag":"CORE","covers":"Qualifier Stats Weeks 1–4 compressed: data types, frequency, central tendency, spread, visualization, probability basics","why":"Qualifier syllabus ke hisaab se bana rapid course. Pehle ye pura dekho.","split":"","task":"","h":0.91,"dur":"54:30","pub":"4mo ago"},{"pos":6,"o":0,"id":"uEHDlXGDMpo","title":"Complete Statistics 01 For Quiz 01 in Oneshot | Nikansh | IIT Madras BS","sec":12442,"stage":"Q2","tag":"CORE","covers":"Statistics 1 Quiz 1 concepts in detail + practice questions","why":"Dusra qualifier-specific source — concepts zyada detail mein chahiye toh ye.","split":"","task":"","h":3.46,"dur":"3:27:22","pub":"2y ago"},{"pos":7,"o":0,"id":"WOYylyjkq_g","title":"Bayes' Theorem | Probability and Statistics | Gate Smashers","sec":1774,"stage":"Q2","tag":"OPTIONAL","covers":"Conditional probability aur Bayes' theorem with examples — qualifier ka sabse tricky topic","why":"Bayes weak hai toh ye ek video crystal clear kar dega.","split":"","task":"","h":0.49,"dur":"29:34","pub":"3y ago"},{"pos":8,"o":0,"id":"1jfHFNSPJO0","title":"Mean, Variance and Standard Deviation of Distribution | Gate Smashers","sec":1679,"stage":"Q2","tag":"OPTIONAL","covers":"Mean, variance, standard deviation formulas + numericals","why":"Spread wale numericals exam mein aate hain — practice ke liye best backup.","split":"","task":"","h":0.47,"dur":"27:59","pub":"3y ago"},{"pos":9,"o":0,"id":"aB6po_lVw8E","title":"Complete Qualifier CT Oneshot | Week 1–4 | PYQs and Notes | Gen-Z IITian","sec":7885,"stage":"Q3","tag":"CORE","covers":"Computational Thinking pura syllabus: problem-solving, flowchart/pseudocode, algorithms, number systems, logic gates, Python logic, searching/sorting concepts","why":"Qualifier CT ka one-shot — ye section ka main resource.","split":"","task":"","h":2.19,"dur":"2:11:25","pub":"5mo ago"},{"pos":10,"o":0,"id":"6noF2zJwS0k","title":"Qualifier CT in 1 Hour | Detailed Revision | Gen-Z IITian","sec":5277,"stage":"Q3","tag":"OPTIONAL","covers":"CT revision run: saare topics quick formulas/logic ke saath","why":"Exam se pehle last revision ke liye.","split":"","task":"","h":1.47,"dur":"1:27:57","pub":"9mo ago"},{"pos":11,"o":0,"id":"hiJYrNO2v_4","title":"Algorithms, Flowcharts, Pseudocode | Easy Explanation | Class 11 CS","sec":2298,"stage":"Q3","tag":"OPTIONAL","covers":"Flowchart symbols, pseudocode writing, algorithm steps — simple examples ke saath","why":"Flowchart/pseudocode mein atak jao toh ye beginner-friendly video dekho.","split":"","task":"","h":0.64,"dur":"38:18","pub":"4y ago"},{"pos":12,"o":0,"id":"MxjJqq3B6JU","title":"Computer Number System | Binary/Decimal/Octal/Hexadecimal — All Conversions in One Shot","sec":1874,"stage":"Q3","tag":"OPTIONAL","covers":"Binary-decimal aur baaki number system conversions, sab ek video mein","why":"Number system conversions exam mein pakka aate hain — practice wala video.","split":"","task":"","h":0.52,"dur":"31:14","pub":"3y ago"},{"pos":13,"o":0,"id":"0UN1MC6k67Q","title":"Complete Qualifier English in 2 Hours | IIT Madras BS Degree","sec":7799,"stage":"Q4","tag":"CORE","covers":"Qualifier English pura: reading comprehension, vocabulary, grammar rules, para jumbles, cloze test, error spotting","why":"Qualifier English ka main one-shot. Pehle ye pura dekho.","split":"","task":"","h":2.17,"dur":"2:09:59","pub":"4mo ago"},{"pos":14,"o":0,"id":"cL_UI5vb1F0","title":"English in OneShot | All Concepts Covered | IIT Madras BS | Revision","sec":5260,"stage":"Q4","tag":"OPTIONAL","covers":"Qualifier English concepts revision — grammar + comprehension topics","why":"Dusra revision source; pehle one-shot ke baad weak topics yahan se revise karo.","split":"","task":"","h":1.46,"dur":"1:27:40","pub":"4mo ago"},{"pos":15,"o":0,"id":"xi-gEByzdCc","title":"Para Jumbles & Cloze Test Marathon | English for Bank Exams","sec":7258,"stage":"Q4","tag":"OPTIONAL","covers":"Para jumble solving tricks + cloze test practice, all levels","why":"Para jumble / cloze weak hai toh ye marathon practice best hai.","split":"","task":"","h":2.02,"dur":"2:00:58","pub":"6mo ago"},{"pos":16,"o":0,"id":"zfbUzWqsH74","title":"Subject Verb Agreement | Tricks/Rules/Concept | Dear Sir","sec":1480,"stage":"Q4","tag":"OPTIONAL","covers":"Subject-verb agreement ke saare rules with examples","why":"Grammar ka sabse zyada galti wala topic — chhota video, bada fayda.","split":"","task":"","h":0.41,"dur":"24:40","pub":"7y ago"}],"totalH":31.75,"coreH":17.22,"totalN":16};
+const KEY = "aiEngineerPlaylistChecked";
+let checked = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+let filter = "all";
+const listEl = document.getElementById("list");
+
+function visible(v){
+  if (searchQuery) {
+    const hay = (v.title + " " + v.covers + " " + v.stage + " " + v.tag).toLowerCase();
+    if (!hay.includes(searchQuery)) return false;
+  }
+  if (filter === "all") return true;
+  if (filter === "core") return v.tag === "CORE" || v.tag === "SPLIT";
+  if (filter === "nocert") return v.tag !== "EXAM";
+  return true;
+}
+
+function render(){
+  listEl.innerHTML = "";
+  let shown = 0;
+  for (const st of DATA.stages){
+    const vids = DATA.videos.filter(v => v.stage === st.id && visible(v));
+    if (!vids.length) continue;
+    const head = document.createElement("div");
+    head.className = "stage";
+    head.id = "stage-" + st.id;
+    head.innerHTML = '<h2></h2><div class="goal"></div><div class="meta2"></div>' + (st.ext ? '<div class="ext"></div>' : '');
+    head.querySelector("h2").textContent = st.title;
+    head.querySelector(".goal").textContent = "Goal: " + st.goal;
+    head.querySelector(".meta2").textContent = st.n + " videos · " + st.h.toFixed(1) + "h · core " + st.core.toFixed(1) + "h";
+    if (st.ext) head.querySelector(".ext").textContent = "↳ " + st.ext;
+    listEl.appendChild(head);
+
+    for (const v of vids){
+      shown++;
+      const done = checked.has(v.id);
+      const div = document.createElement("div");
+      div.className = "card" + (done ? " done" : "");
+      const tagCls = "t-" + v.tag;
+      div.innerHTML =
+        '<div class="num"></div>' +
+        '<div class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" onerror="this.parentElement.classList.add(\'noimg\')"><span class="thumb-shade"></span><button class="thumb-play" type="button" title="Play here">▶</button><span class="thumb-dur">' + v.dur + '</span></div>' +
+        '<div class="info">' +
+          '<div class="t"></div>' +
+          '<div class="meta"></div>' +
+          '<div class="cover"></div>' +
+          '<div class="why"></div>' +
+          (v.split ? '<div class="split"></div>' : '') +
+          (v.task ? '<div class="task"></div>' : '') +
+          '<button class="more-btn" type="button">Details +</button>' +
+        '</div>' +
+        '<a class="play" target="_blank" rel="noopener">▶ YouTube</a>' +
+        '<input type="checkbox" title="Done"' + (done ? " checked" : "") + '>';
+      div.querySelector(".num").textContent = v.pos;
+      const titleEl = div.querySelector(".t");
+      titleEl.textContent = v.title;
+      const tg = document.createElement("span");
+      tg.className = "tag " + tagCls;
+      tg.textContent = v.tag;
+      titleEl.appendChild(tg);
+      const bits = [];
+      if (v.o > 0) bits.push("original playlist #" + v.o); else bits.push("2026 addition");
+      bits.push(v.h.toFixed(1) + "h", (v.h / DATA.totalH * 100).toFixed(1) + "% of path");
+      if (v.pub) bits.push("uploaded " + v.pub);
+      div.querySelector(".meta").textContent = bits.join(" · ");
+      div.querySelector(".cover").textContent = "✦ " + v.covers;
+      div.querySelector(".why").textContent = "Why this spot — " + v.why;
+      if (v.split) div.querySelector(".split").textContent = "Split: " + v.split;
+      if (v.task) div.querySelector(".task").textContent = "Project: " + v.task;
+      const a = div.querySelector("a.play");
+      a.href = "https://www.youtube.com/watch?v=" + v.id;
+      div.dataset.vid = v.id;
+      div.querySelector(".thumb-play").addEventListener("click", () => openPlayer(v));
+      const mb = div.querySelector(".more-btn");
+      if (mb) mb.addEventListener("click", () => { div.classList.toggle("expanded"); mb.textContent = div.classList.contains("expanded") ? "Details −" : "Details +"; });
+      div.querySelector("input").addEventListener("change", e => {
+        if (e.target.checked) checked.add(v.id); else checked.delete(v.id);
+        localStorage.setItem(KEY, JSON.stringify([...checked]));
+        render();
+      });
+      listEl.appendChild(div);
+    }
+  }
+  const pct = Math.round(checked.size / DATA.totalN * 100);
+  document.getElementById("bar").style.width = pct + "%";
+  document.getElementById("progTxt").textContent = checked.size + "/" + DATA.totalN + " done (" + pct + "%) · showing " + shown + " of " + DATA.totalN;
+  initReveal();
+}
+
+document.querySelectorAll(".filters button").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    filter = b.dataset.f;
+    render();
+  });
+});
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("Clear all ticks?")) return;
+  checked.clear(); localStorage.removeItem(KEY); render();
+});
+
+document.getElementById("export").addEventListener("click", () => {
+  const data = { playlist: "ai-engineer-playlist", total: DATA.totalN, exported: new Date().toISOString(), done: [...checked] };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "ai-playlist-progress.json";
+  a.click(); URL.revokeObjectURL(url);
+});
+
+document.getElementById("import").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const raw = JSON.parse(await f.text());
+    const ids = Array.isArray(raw) ? raw : (raw.done || []);
+    const valid = new Set(DATA.videos.map(v => v.id));
+    const before = checked.size;
+    ids.filter(id => valid.has(id)).forEach(id => checked.add(id));
+    localStorage.setItem(KEY, JSON.stringify([...checked]));
+    render();
+    alert("Imported " + (checked.size - before) + " ticks. Now " + checked.size + "/" + DATA.totalN + " done.");
+  } catch (err) { alert("That file is not a valid progress export."); }
+  e.target.value = "";
+});
+
+/* ---- premium FX: search, reveal, cursor, ripple, scroll progress ---- */
+let searchQuery = "";
+let _revealObs = null;
+function initReveal(){
+  document.querySelectorAll('.card,.stage').forEach((el,i)=>{ el.dataset.i = i; });
+  if (_revealObs) _revealObs.disconnect();
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.card,.stage').forEach(el=>el.classList.add('revealed'));
+    return;
+  }
+  _revealObs = new IntersectionObserver(entries=>{
+    for (const en of entries) {
+      if (en.isIntersecting) {
+        en.target.style.transitionDelay = ((parseInt(en.target.dataset.i||'0',10)%6)*45)+'ms';
+        en.target.classList.add('revealed');
+        _revealObs.unobserve(en.target);
+      }
+    }
+  }, {threshold:.06, rootMargin:'0px 0px -3% 0px'});
+  document.querySelectorAll('.card,.stage').forEach(el=>_revealObs.observe(el));
+}
+
+function openPlayer(v){
+  const modal = document.getElementById('playerModal');
+  const frame = document.getElementById('pmFrame');
+  document.getElementById('pmTitle').textContent = v.title;
+  document.getElementById('pmYt').href = 'https://www.youtube.com/watch?v=' + v.id;
+  frame.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1';
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+function closePlayer(){
+  const modal = document.getElementById('playerModal');
+  const frame = document.getElementById('pmFrame');
+  frame.removeAttribute('src');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+function initFX(){
+  const _modal = document.getElementById('playerModal');
+  document.addEventListener('click', e=>{ if (e.target.id === 'pmClose' || e.target.classList.contains('pm-backdrop')) closePlayer(); });
+  document.addEventListener('keydown', e=>{ if (e.key === 'Escape') closePlayer(); });
+  document.getElementById('randomBtn')?.addEventListener('click', ()=>{
+    const pool = DATA.videos.filter(x=>!checked.has(x.id));
+    const src = pool.length ? pool : DATA.videos;
+    openPlayer(src[Math.floor(Math.random()*src.length)]);
+  });
+  document.getElementById('continueBtn')?.addEventListener('click', ()=>{
+    const next = DATA.videos.find(x=>!checked.has(x.id));
+    if (!next) { alert('All videos done. Shabash! 🏆'); return; }
+    const el = document.querySelector('[data-vid="' + next.id + '"]');
+    if (el) { el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 2000); }
+  });
+  const searchEl = document.getElementById('search');
+  if (searchEl) {
+    searchEl.addEventListener('input', e=>{ searchQuery = e.target.value.trim().toLowerCase(); render(); });
+    document.addEventListener('keydown', e=>{
+      if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+        e.preventDefault(); searchEl.focus();
+      }
+    });
+  }
+  const toTop = document.getElementById('toTop');
+  const prog = document.getElementById('topProgress');
+  const onScroll = ()=>{
+    const st = window.scrollY || document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (prog) prog.style.transform = 'scaleX(' + (h > 0 ? st/h : 0) + ')';
+    if (toTop) toTop.classList.toggle('show', st > 650);
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  if (toTop) toTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+  document.addEventListener('pointerdown', e=>{
+    const host = e.target.closest('button, a.play, label');
+    if (!host) return;
+    const r = host.getBoundingClientRect();
+    if (r.width === 0) return;
+    host.style.position = 'relative'; host.style.overflow = 'hidden';
+    const d = Math.max(r.width, r.height);
+    const rip = document.createElement('span');
+    rip.className = 'ripple';
+    rip.style.width = rip.style.height = d + 'px';
+    rip.style.left = (e.clientX - r.left) + 'px';
+    rip.style.top = (e.clientY - r.top) + 'px';
+    host.appendChild(rip);
+    setTimeout(()=>rip.remove(), 700);
+  });
+
+  if (window.matchMedia('(pointer:fine)').matches) {
+    const dot = document.createElement('div'); dot.className = 'cursor-dot';
+    const ring = document.createElement('div'); ring.className = 'cursor-ring';
+    document.body.appendChild(dot); document.body.appendChild(ring);
+    let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my, scale = 1, targetScale = 1;
+    window.addEventListener('mousemove', e=>{
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate(' + (mx-3.5) + 'px,' + (my-3.5) + 'px)';
+      const hot = e.target.closest('a,button,label,input,.card');
+      targetScale = hot ? 1.7 : 1;
+      dot.style.opacity = hot ? '0' : '1';
+    });
+    window.addEventListener('mousedown', ()=>{ targetScale = 0.75; });
+    window.addEventListener('mouseup', ()=>{ targetScale = 1; });
+    (function loop(){
+      rx += (mx-rx)*0.16; ry += (my-ry)*0.16; scale += (targetScale-scale)*0.18;
+      ring.style.transform = 'translate(' + (rx-19) + 'px,' + (ry-19) + 'px) scale(' + scale + ')';
+      requestAnimationFrame(loop);
+    })();
+  }
+}
+initFX();
+render();
+</script>
+
+<div id="playerModal" aria-hidden="true"><div class="pm-backdrop"></div><div class="pm-box"><div class="pm-head"><div id="pmTitle"></div><div class="pm-actions"><a id="pmYt" target="_blank" rel="noopener">YouTube ↗</a><button id="pmClose" aria-label="Close player">✕</button></div></div><div class="pm-frame-wrap"><iframe id="pmFrame" title="Video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div></div>
+</body>
+</html>
